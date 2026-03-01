@@ -1,0 +1,65 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: remall-spring
+  
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:remall_db}?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:1234}
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 50MB
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+mybatis-plus:
+  mapper-locations: classpath:/mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+
+file:
+  upload:
+    path: ${FILE_UPLOAD_PATH:./uploads/}
+    mapping: ${FILE_UPLOAD_MAPPING:/uploads/**}
+
+logging:
+  level:
+    root: ${LOG_LEVEL_ROOT:INFO}
+    com.remall: ${LOG_LEVEL_REMALL:DEBUG}
+    com.remall.mapper: ${LOG_LEVEL_SQL:DEBUG}
+
+jwt:
+  secret: ${JWT_SECRET:remall_secret_key_should_be_long_and_secure_2026}
+  expiration: ${JWT_EXPIRATION:604800000}
+  header: ${JWT_HEADER:Authorization}
+
+knife4j:
+  enable: true
+  openapi:
+    title: ReMall API Documentation
+    description: "ReMall Spring Boot Backend API"
+    email: support@remall.com
+    concat: ReMall Team
+    url: https://docs.remall.com
+    version: v1.0.0
+    group:
+      default:
+        group-name: default
+        api-rule: package
+        api-rule-resources:
+          - com.remall.controller
+
+ai:
+  gemini:
+    api-key: ${AI_GEMINI_API_KEY:AIzaSyA518Xw2OP-UnFIIaL9QJmX00e6roIMFIQ}
+    model: ${AI_GEMINI_MODEL:gemini-2.5-flash}

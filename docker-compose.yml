@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  remall-backend:
+    build: .
+    container_name: remall-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_NAME=remall_db
+      - DB_USER=root
+      - DB_PASSWORD=1234
+      # 生产环境建议修改以下密钥
+      - JWT_SECRET=remall_prod_secret_key_change_me_please
+    volumes:
+      - ./uploads:/app/uploads  # 挂载上传目录，保证数据持久化
+      - ./logs:/app/logs        # 挂载日志目录
+    depends_on:
+      - mysql
+    networks:
+      - remall-network
+    restart: always
+
+  mysql:
+    image: mysql:8.0
+    container_name: remall-mysql
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_DATABASE=remall_db
+    volumes:
+      - ./mysql-data:/var/lib/mysql # 数据持久化
+      # 首次启动时的初始化脚本 (请将 sql 文件放入 ./sql 目录)
+      # - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql 
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    networks:
+      - remall-network
+    restart: always
+
+networks:
+  remall-network:
+    driver: bridge
